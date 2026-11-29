@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: vox-pc-api
+    runtime: python
+    plan: free
+    rootDir: render_backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: WHISPER_MODEL
+        value: whisper-large-v3
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: TTS_MODEL
+        value: canopylabs/orpheus-v1-english
+      - key: TTS_VOICE
+        value: hannah
